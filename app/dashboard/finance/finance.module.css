@@ -1,0 +1,173 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: hsl(var(--text-main));
+}
+
+.subtitle {
+    color: hsl(var(--text-muted));
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: hsl(var(--text-muted));
+    margin-bottom: 0.5rem;
+}
+
+.statValue {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: hsl(var(--text-main));
+    margin-bottom: 0.25rem;
+}
+
+.trendPositive {
+    font-size: 0.85rem;
+    color: hsl(var(--success));
+    font-weight: 500;
+}
+
+.subtext {
+    font-size: 0.85rem;
+    color: hsl(var(--text-muted));
+}
+
+.danger {
+    color: hsl(var(--danger));
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: hsl(var(--text-main));
+}
+
+/* Table Styles */
+.tableCard {
+    padding: 0;
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    background: hsla(var(--bg-app));
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: hsl(var(--text-muted));
+}
+
+.table td {
+    padding: 1rem;
+    border-top: 1px solid hsl(var(--text-muted) / 0.1);
+    font-size: 0.95rem;
+}
+
+.badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.new {
+    background: hsla(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+}
+
+.old {
+    background: hsla(var(--success) / 0.1);
+    color: hsl(var(--success));
+}
+
+/* Debtors List */
+.debtorsList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.debtorItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid hsl(var(--text-muted) / 0.1);
+}
+
+.debtorItem:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.debtorItem:first-child {
+    padding-top: 0;
+}
+
+.debtorName {
+    font-weight: 600;
+}
+
+.debtorGroup {
+    font-size: 0.85rem;
+    color: hsl(var(--text-muted));
+}
+
+.debtorStatus {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.daysLate {
+    font-size: 0.8rem;
+    color: hsl(var(--danger));
+    font-weight: 500;
+}

@@ -1,0 +1,153 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Enums (handled as Strings in SQLite usually, but Prisma validates them)
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique // For login (could be phone number)
+  password  String
+  fullName  String
+  role      String   // DIRECTOR, ADMIN, RECEPTION, TEACHER, STUDENT, PARENT
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  teacherProfile TeacherProfile?
+  studentProfile StudentProfile?
+  parentProfile  ParentProfile?
+}
+
+model TeacherProfile {
+  id        String @id @default(uuid())
+  userId    String @unique
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  specialization String? // Ixtisosligi
+  salaryPercent1 Float @default(50.0) // 1st month
+  salaryPercent2 Float @default(60.0) // 2nd month+
+  
+  groups    Group[]
+  salaries  SalaryRecord[]
+}
+
+model StudentProfile {
+  id        String @id @default(uuid())
+  userId    String @unique
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  birthDate DateTime?
+  address   String?
+  passportSerial String?
+  socialStatus String? // Kam ta'minlangan etc
+  
+  parentId  String?
+  parent    ParentProfile? @relation(fields: [parentId], references: [id])
+  
+  status    String @default("ACTIVE") // ACTIVE, BLOCKED, LEFT
+  balance   Float  @default(0.0)
+  
+  enrollments Enrollment[]
+  payments    Payment[]
+  attendance  Attendance[]
+}
+
+model ParentProfile {
+  id        String @id @default(uuid())
+  userId    String @unique
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  children  StudentProfile[]
+}
+
+model Course {
+  id          String @id @default(uuid())
+  name        String // English, Math
+  description String?
+  price       Float
+  
+  groups      Group[]
+}
+
+model Group {
+  id        String @id @default(uuid())
+  name      String // "English - Elementary - 102"
+  courseId  String
+  course    Course @relation(fields: [courseId], references: [id])
+  
+  teacherId String
+  teacher   TeacherProfile @relation(fields: [teacherId], references: [id])
+  
+  startDate DateTime @default(now())
+  status    String   @default("ACTIVE") // ACTIVE, FINISHED
+  
+  scheduleDays String? // "Mon,Wed,Fri"
+  scheduleTime String? // "14:00"
+  
+  enrollments Enrollment[]
+  attendance  Attendance[]
+  payments    Payment[] // Payments linked to a specific group context
+}
+
+model Enrollment {
+  id        String @id @default(uuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id])
+  
+  groupId   String
+  group     Group @relation(fields: [groupId], references: [id])
+  
+  joinedAt  DateTime @default(now())
+  
+  @@unique([studentId, groupId])
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  amount    Float
+  date      DateTime @default(now())
+  month     String   // "2024-01"
+  type      String   // CASH, CARD, CLICK
+  status    String   @default("PAID") // PAID, PENDING, CANCELLED
+  
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id])
+  
+  groupId   String?
+  group     Group?   @relation(fields: [groupId], references: [id])
+}
+
+model Attendance {
+  id        String   @id @default(uuid())
+  date      DateTime
+  status    String   // PRESENT, ABSENT, LATE, EXCUSED
+  
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id])
+  
+  groupId   String
+  group     Group @relation(fields: [groupId], references: [id])
+  
+  @@unique([studentId, groupId, date])
+}
+
+model SalaryRecord {
+  id        String   @id @default(uuid())
+  amount    Float
+  month     String   // "2024-01"
+  paid      Boolean  @default(false)
+  
+  teacherId String
+  teacher   TeacherProfile @relation(fields: [teacherId], references: [id])
+  
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,72 @@
+
+[SHEET: Hujjatlar]
+Headers: ["ID"]
+No data rows found.
+
+[SHEET: Umumiy o`quvchilar]
+Headers: ["Qo`shilgan vaqti","ID","O'quvchining ismi, familiyasi va otasining ismi.","Sinfingizni tanlang","Tug'ilgan sanangizni kriting","Tug`ulganlik haqidagi Guvohnoma (passport   seriyangiz va raqamini kriting","Tug`ulganlik haqidagi Guvohnoma (passport) rasmini yoki elektron shaklini yuklang","O`quvchining yoshini kriting","O'qituvchining ism Familiyasi","Telefon raqami (otasi yoki onasining)","Yashash manzili (masalan Toshkent viloyati Falonchi  tumani Falonchi MFY nechinchidur uy)","Ijtimoiy holati agar kam taminlangan bo`lsa shu yerga guvohnomani yukalang guvohnoma bu MyGOV dan olingan yoki yetim bo`lsa o`lim qog`ozi yoki ajrashganlik ajrim qo`g`ozi va onasining passporti bian birga pdf fayl qilib yuklanadi","Ijtimoiy Holati","Kurs nomi","Kurs tili","Daraja","Qulay vaqt","Guruh turi","Guruh raqami","Birinchi dars sanasi","Talaba statusi","Rasmi"]
+Sample Data: [45593.5214483912,null,"Abduqahxorov Azizjon Muxtor o’gli","7-sinf","04.08.2011","0498852","https://drive.google.com/open?id=14mfTaE1zhgjLY3tW0LgltJQrZ1-2Lj3E",13,"Abdumaratov Azizjon",998949453565,null,null,null,null,null,null,null,null,null,null,null,null]
+
+[SHEET: To`lov]
+Headers: ["ID","Ism familiya sharifi","Telefon raqami","Oy","Guruh raqami","Kunlari","Vaqti","Ustozi","Imtiyoz","To`ladi","To`lov turi"]
+Sample Data: ["89ef467d","10/28/2024 12:43:27:","+998995645352",null,null,null,null,null,null,null,null]
+
+[SHEET: Davomad]
+Headers: ["ID","Ism Familiya Sharifi","Ustozi","Dars kunlari","Dars vaqti","Status","Telefon natijasi","Keyingi urinish","Sababi"]
+Sample Data: ["9dd01c9b","Abduqahxorov Azizjon Muxtor o’gli","Abdumaratov Azizjon",null,null,null,null,null,null]
+
+[SHEET: Dars jadvali]
+Headers: ["ID","Guruh raqami","Ustoz","Unit","Vaqti","Talaba statusi"]
+Sample Data: ["af544eab",null,null,null,null,"Active"]
+
+[SHEET: Guruhlar]
+Headers: ["ID","Sana","Guruh raqami","Status","Ustozi","Kurs nomi"]
+No data rows found.
+
+[SHEET: Guruhlar davomadi]
+Headers: ["ID"]
+No data rows found.
+
+[SHEET: Imtihon]
+Headers: ["ID","Ism familiya","Fani","Kelgaan sanasi","Imtihon sansi","Natijasi","Ota yoki onasining telefon raqami","O`zlashtirishi"]
+No data rows found.
+
+[SHEET: Kassa]
+Headers: ["ID","Sana ","Naqd pul tushumi","Xarajat","Kassadagi naqd pul","Topshirilayotgan summa","Kim tomonidan","Topshirildi"]
+No data rows found.
+
+[SHEET: Oylik maosh]
+Headers: ["ID","Xodim","Guruh to`lovlari","Individual to`lovlar","Ulush","Ishlab topdi","Plastikka tushadi","OLingan","Berilishi kerak"]
+No data rows found.
+
+[SHEET: O`quvchilar nega ketmoqda]
+Headers: ["ID","Ism Familiyasi","Telefon raqami","Tug`ulgan yili","Ota yoki onasining telefon raqami","Birinchi dars sanasi","Batafsil sabab","Commentariya","Kunlar","Vaqti"]
+No data rows found.
+
+[SHEET: Statistika]
+Headers: ["Davr","Yili","Talaba soni","Kirim ma`lumotlari","Jami chegirma","Jami kirim","Naqd","Click","Bank orqali","Chiqim ma`lumotlari","Umumiy naqd harajat","Oshxona","Qurilish","Konstovar","Maosh","Boshqa","Oquvchilar Harakati ma`lumotlari","Qoshilganlar soni","Ketganlar soni","Farqi","Oquvchilar shahar tumanlar bo`yich ulushi"]
+No data rows found.
+
+[SHEET: To`lamagan o`quvchilar]
+Headers: ["ID","Ism familiyasi","Telefon raqami","Tug`ulgan yili","Ustozi ","Guruhi","Fani ","Birinchi dars sanasi","To`lanadigan summa","Oyi","To`lov turi","Amalga oshirildi","Ogohlantirish","Qachon to`lamoqchi"]
+No data rows found.
+
+[SHEET: Xarajat]
+Headers: ["ID","Sana","Xarajat turi","Xodim","Pul shakli","Summa","Izoh"]
+No data rows found.
+
+[SHEET: Yangi guruh kutayotganlar]
+Headers: ["ID","Ism Familiya Sharifi","Yoshi","Sinfi","Telefon raqami","Otasining ismi ","Onasining ismi","Otasi yoki onasining tel raqami","Maktabi","Fani","Manzili","Hujjati","Sms xabar","Kelgan sanasi"]
+No data rows found.
+
+[SHEET: O`qituvchilar]
+Headers: ["ID","Ism familiya Sharifi","Email","Ixtisosligi","Ma`lumoti","Certificati","Telefon raqami","Hujjati ","Oylik maoshi","Guruhlar soni"]
+Sample Data: ["0376294c","Turopov Ulugbek Oktamjon ogli",null,"Tarix","Oliy","Bor","+998  77  012 02 77","https://drive.google.com/drive/folders/1011_Ew5C9YNVJhQ30CeLwWa2oIjfOF1h?usp=drive_link","0.60","4"]
+
+[SHEET: Kurslar]
+Headers: ["ID","Fan","O`qituvchi","Resurs","Video","Vazifa"]
+Sample Data: [null,null,null,null,null,null]
+
+[SHEET: Biz haqimizda]
+Headers: ["ID","Markaz_nomi","Tashkil_sana","Yo`nalishlar","Maqsad_va_missiya","Litsenziya_raqami","Berilgan_sana","Amal_muddati","Beruvchi_tashkilot","Manzil","Telefon","Email","Telegram_yoki_WhatsApp","Veb_sayt","Direktor","Menejerlar","O`qituvchilar","Galereya_rasmlari","Izohlar","Reyting"]
+Sample Data: ["ID001","Nurli Kelajak Ta’lim Markazi",43232,"Ingliz tili, Rus tili, Informatika, Mental arifmetika","O‘quvchilarda mantiqiy fikrlashni rivojlantirish va zamonaviy ta’limni targ‘ib qilish","L-2025-009",45667,47493,"Toshkent shahar XTB","Toshkent viloyati, Piskent tumani, Mustaqillik MFY",998901234567,"yusufibrohimov58@gmail.com","https://t.me/nurli_center","https://nurli.uz","Yusuf Ibrohimov","Ibrohimov Yusuf, Usmonxojayev Saidakbarxon","Shahnoza Karimova (Ingliz tili), Jamshid Tursunov (Informatika)","rasm1.jpg, rasm2.jpg, rasm3.jpg","Ajoyib markaz! O‘g‘lim bu yerda ko‘p narsani o‘rgandi.",5]

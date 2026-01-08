@@ -1,0 +1,55 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: hsl(var(--text-muted));
+    margin-left: 2px;
+}
+
+.input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid hsl(var(--text-muted) / 0.3);
+    background: hsl(var(--bg-card));
+    color: hsl(var(--text-main));
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsla(var(--primary) / 0.1);
+}
+
+.input:disabled {
+    background: hsl(var(--text-muted) / 0.05);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.hasError {
+    border-color: hsl(var(--danger));
+}
+
+.hasError:focus {
+    box-shadow: 0 0 0 3px hsla(var(--danger) / 0.1);
+}
+
+.error {
+    font-size: 0.8rem;
+    color: hsl(var(--danger));
+    margin-top: 0.1rem;
+}
